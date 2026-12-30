@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import "./App.css";
 
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://briefready-backend-nine.vercel.app";
 
 const sampleRequest =
   "I want a restaurant website where customers can view the menu, book tables and order food online. My budget is Rs. 20,000 and I need it within one month.";
