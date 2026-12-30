@@ -1100,17 +1100,25 @@ Client request:
         )
 
         return result
-
     except Exception as error:
-        print("AI analysis failed, using local fallback:", error)
+        print("AI analysis failed:", error)
 
-        result = analyze_project(text)
-
-        result["analysis_type"] = (
-            "LOCAL RULE-BASED ANALYSIS — AI FALLBACK"
-        )
-
-        return result
+        return {
+            "error": "AI analysis is temporarily unavailable. Please try again.",
+            "analysis_type": "AI ANALYSIS FAILED",
+            "project": "Project Analysis",
+            "project_type": "Project Analysis",
+            "project_types": [],
+            "summary": "",
+            "confirmed": [],
+            "unclear": [],
+            "missing": [],
+            "optional": [],
+            "contradictions": [],
+            "coverage": 0,
+            "coverage_note": "Analysis could not be completed.",
+            "total_questions": 0
+        }
 # ============================================================
 # API ROUTES
 # ============================================================
